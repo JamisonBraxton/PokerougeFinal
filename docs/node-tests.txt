@@ -1,0 +1,24 @@
+
+> test
+> node --test *.test.js
+
+✔ name and class allowlist (2.364667ms)
+✔ duplicate, out of order, reset and delayed samples (0.416467ms)
+✔ exact threshold, encounter nonce, invented loot and XP (0.93068ms)
+✔ level, save roundtrip, expiry and single claim (0.496747ms)
+✔ two runs, rotating foes, boss crowns and ten-win cap (0.594642ms)
+✔ camp, roster, stale swap and invalid pulse (1.074915ms)
+✔ defeat preserves earnings and resets party (0.227758ms)
+✔ guild points are capped and bonus cannot be replayed (0.307376ms)
+✔ guild membership is exclusive (0.280476ms)
+✔ goal bounds and anomaly fallback (0.246115ms)
+✔ daily target locks and expires after seven days (0.1546ms)
+✔ Roster rotation uses all supplied slots and resets incompatible lineups without deleting hero rewards (0.204032ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.65039

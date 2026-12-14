@@ -1,0 +1,645 @@
+[
+  {
+    "command": {
+      "move": "start",
+      "index": 0,
+      "seq": 0,
+      "pick": 1
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 1,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 3,
+        "left": 8,
+        "charge": 0,
+        "boost": 0,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {},
+      "xp": 0,
+      "level": 1,
+      "wins": 0,
+      "seq": 1
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 0,
+      "seq": 1
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 1,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 3,
+        "left": 0,
+        "charge": 1,
+        "boost": 0,
+        "camp": true,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1
+      },
+      "xp": 25,
+      "level": 1,
+      "wins": 1,
+      "seq": 2
+    }
+  },
+  {
+    "command": {
+      "move": "boost",
+      "index": 1,
+      "seq": 2
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 2,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 4,
+        "left": 13,
+        "charge": 1,
+        "boost": 2,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1
+      },
+      "xp": 25,
+      "level": 1,
+      "wins": 1,
+      "seq": 3
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 1,
+      "seq": 3
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 2,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 24,
+        "enemy": 4,
+        "left": 6,
+        "charge": 2,
+        "boost": 2,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1
+      },
+      "xp": 25,
+      "level": 1,
+      "wins": 1,
+      "seq": 4
+    }
+  },
+  {
+    "command": {
+      "move": "pulse",
+      "index": 1,
+      "seq": 4
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 2,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 24,
+        "enemy": 4,
+        "left": 0,
+        "charge": 0,
+        "boost": 2,
+        "camp": true,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1
+      },
+      "xp": 50,
+      "level": 1,
+      "wins": 2,
+      "seq": 5
+    }
+  },
+  {
+    "command": {
+      "move": "boost",
+      "index": 2,
+      "seq": 5
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 3,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 24,
+        "enemy": 7,
+        "left": 17,
+        "charge": 0,
+        "boost": 4,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1
+      },
+      "xp": 50,
+      "level": 1,
+      "wins": 2,
+      "seq": 6
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 2,
+      "seq": 6
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 3,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 19,
+        "enemy": 7,
+        "left": 5,
+        "charge": 1,
+        "boost": 4,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1
+      },
+      "xp": 50,
+      "level": 1,
+      "wins": 2,
+      "seq": 7
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 2,
+      "seq": 7
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 3,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 19,
+        "enemy": 7,
+        "left": 0,
+        "charge": 2,
+        "boost": 4,
+        "camp": true,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 75,
+      "level": 1,
+      "wins": 3,
+      "seq": 8
+    }
+  },
+  {
+    "command": {
+      "move": "boost",
+      "index": 3,
+      "seq": 8
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 4,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 19,
+        "enemy": 9,
+        "left": 22,
+        "charge": 2,
+        "boost": 6,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 75,
+      "level": 1,
+      "wins": 3,
+      "seq": 9
+    }
+  },
+  {
+    "command": {
+      "move": "pulse",
+      "index": 3,
+      "seq": 9
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 4,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 13,
+        "enemy": 9,
+        "left": 1,
+        "charge": 0,
+        "boost": 6,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 1,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 75,
+      "level": 1,
+      "wins": 3,
+      "seq": 10
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 3,
+      "seq": 10
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 4,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 13,
+        "enemy": 9,
+        "left": 0,
+        "charge": 1,
+        "boost": 6,
+        "camp": true,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 100,
+      "level": 2,
+      "wins": 4,
+      "seq": 11
+    }
+  },
+  {
+    "command": {
+      "move": "heal",
+      "index": 4,
+      "seq": 11
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 5,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 23,
+        "enemy": 11,
+        "left": 35,
+        "charge": 1,
+        "boost": 6,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 100,
+      "level": 2,
+      "wins": 4,
+      "seq": 12
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 4,
+      "seq": 12
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 5,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 15,
+        "enemy": 11,
+        "left": 24,
+        "charge": 2,
+        "boost": 6,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 100,
+      "level": 2,
+      "wins": 4,
+      "seq": 13
+    }
+  },
+  {
+    "command": {
+      "move": "pulse",
+      "index": 4,
+      "seq": 13
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 5,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 7,
+        "enemy": 11,
+        "left": 6,
+        "charge": 0,
+        "boost": 6,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1
+      },
+      "xp": 100,
+      "level": 2,
+      "wins": 4,
+      "seq": 14
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 4,
+      "seq": 14
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 5,
+        "seed": 0,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 7,
+        "enemy": 11,
+        "left": 0,
+        "charge": 1,
+        "boost": 6,
+        "camp": false,
+        "over": "victory"
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1,
+        "Prism crown": 1
+      },
+      "xp": 126,
+      "level": 2,
+      "wins": 5,
+      "seq": 15
+    }
+  },
+  {
+    "command": {
+      "move": "start",
+      "index": 5,
+      "seq": 15,
+      "pick": 1
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 1,
+        "seed": 1,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 5,
+        "left": 8,
+        "charge": 0,
+        "boost": 0,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 1,
+        "Prism crown": 1
+      },
+      "xp": 126,
+      "level": 2,
+      "wins": 5,
+      "seq": 16
+    }
+  },
+  {
+    "command": {
+      "move": "strike",
+      "index": 5,
+      "seq": 16
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 1,
+        "seed": 1,
+        "team": [
+          1
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 5,
+        "left": 0,
+        "charge": 1,
+        "boost": 0,
+        "camp": true,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 2,
+        "Prism crown": 1
+      },
+      "xp": 152,
+      "level": 2,
+      "wins": 6,
+      "seq": 17
+    }
+  },
+  {
+    "command": {
+      "move": "recruit",
+      "index": 6,
+      "seq": 17
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 2,
+        "seed": 1,
+        "team": [
+          1,
+          5
+        ],
+        "lead": 5,
+        "hp": 28,
+        "enemy": 6,
+        "left": 13,
+        "charge": 1,
+        "boost": 1,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 2,
+        "Prism crown": 1
+      },
+      "xp": 152,
+      "level": 2,
+      "wins": 6,
+      "seq": 18
+    }
+  },
+  {
+    "command": {
+      "move": "switch",
+      "index": 6,
+      "seq": 18,
+      "pick": 1
+    },
+    "expected": {
+      "run": {
+        "roster": 12,
+        "wave": 2,
+        "seed": 1,
+        "team": [
+          1,
+          5
+        ],
+        "lead": 1,
+        "hp": 28,
+        "enemy": 6,
+        "left": 13,
+        "charge": 1,
+        "boost": 1,
+        "camp": false,
+        "over": ""
+      },
+      "bag": {
+        "Moonstone": 2,
+        "Sun leaf": 1,
+        "Star relic": 2,
+        "Prism crown": 1
+      },
+      "xp": 152,
+      "level": 2,
+      "wins": 6,
+      "seq": 19
+    }
+  }
+]

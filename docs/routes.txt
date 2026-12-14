@@ -1,0 +1,6 @@
+0 Chimchar {"wins":1498,"withRecruit":1364,"ends":3448,"hp":16,"moves":["strike","strike","boost","pulse","boost","strike","strike","recruit","strike","strike","recruit","strike","pulse"]}
+0 Piplup {"wins":1058,"withRecruit":891,"ends":1402,"hp":19,"moves":["strike","boost","strike","strike","boost","pulse","recruit","switch","strike","strike","recruit","strike","pulse"]}
+0 Turtwig {"wins":990,"withRecruit":859,"ends":1459,"hp":19,"moves":["strike","boost","strike","strike","boost","pulse","recruit","strike","strike","recruit","strike","pulse"]}
+1 Chimchar {"wins":1885,"withRecruit":1716,"ends":3478,"hp":17,"moves":["strike","strike","boost","strike","strike","boost","pulse","recruit","strike","strike","recruit","switch","strike","pulse"]}
+1 Piplup {"wins":998,"withRecruit":884,"ends":1538,"hp":19,"moves":["strike","boost","strike","strike","recruit","pulse","boost","strike","strike","recruit","switch","strike","pulse"]}
+1 Turtwig {"wins":1794,"withRecruit":1677,"ends":3671,"hp":17,"moves":["strike","strike","boost","strike","strike","recruit","pulse","boost","strike","strike","recruit","switch","strike","pulse"]}

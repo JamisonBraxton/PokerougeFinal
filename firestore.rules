@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{db}/documents {
+  function owner(uid){return request.auth != null && request.auth.uid == uid;}
+  match /heroes/{uid} {
+   allow get: if owner(uid);
+   match /journal/{level} {allow read: if owner(uid);}
+  }
+  match /guilds/{code} {
+   allow get: if request.auth != null && request.auth.uid in resource.data.members;
+  }
+  match /news/{id} {
+   allow create: if request.auth != null && request.auth.token.admin == true
+     && request.resource.data.keys().hasOnly(['title','created'])
+     && request.resource.data.created == request.time
+     && request.resource.data.title is string
+     && request.resource.data.title == 'A new trail awaits you';
+  }
+ }
+}

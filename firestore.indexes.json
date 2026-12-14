@@ -1,0 +1,1 @@
+{"indexes":[{"collectionGroup":"journal","queryScope":"COLLECTION","fields":[{"fieldPath":"level","order":"DESCENDING"},{"fieldPath":"when","order":"DESCENDING"}]}],"fieldOverrides":[]}

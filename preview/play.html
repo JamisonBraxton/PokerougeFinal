@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokerouge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#2e2658,#0c0c20 70%);color:#f4f4ff;font:16px/1.45 system-ui,sans-serif;min-height:100vh}main{max-width:980px;margin:auto;padding:20px 24px 40px}header,.line,.stats,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}header{margin-bottom:20px}strong{font-size:23px;letter-spacing:-.7px}small,b{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:#83e9d7}small{color:#ffcf87}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1.3px;line-height:1.15;margin:10px 0}p{color:#c6c8e4}.hero{background:url(@vale) center/contain no-repeat #303557;height:clamp(126px,21vw,238px);border-radius:22px}.stats{padding:17px 0 18px}.stats span{font-weight:700}button{font:inherit;border:1px solid #48486b;background:#262642;color:white;padding:12px 19px;border-radius:14px;cursor:pointer;font-weight:700;transition:transform .15s,border-color .15s}button:hover:enabled{transform:translateY(-3px);border-color:#82eed7}button:disabled{opacity:.52;cursor:default}.primary{background:#7eebd2;color:#12152b;border-color:transparent}button:focus-visible{outline:3px solid gold;outline-offset:3px}
+.cards,.arena{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:23px 0}.cards button,.unit{background:#1c1c38;border-radius:20px;padding:18px;text-align:center;min-width:0}.cards h2,.unit h2{margin:7px 0}.cards p{font-weight:400;font-size:14px}.pic{width:100%;max-width:206px;margin:auto;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;border-radius:14px}.pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.unit{min-width:0}.unit h2{font-size:clamp(15px,2vw,22px)}.arena{grid-template-columns:1fr 1.15fr 1fr;align-items:center}.actions{display:grid;gap:12px}.unit:first-child .pic{transform:scaleX(-1)}.meter{height:9px;border-radius:6px;background:#101125;margin:10px 0;overflow:hidden}.meter i{display:block;height:100%;background:#82eed7}.unit:last-child i{background:#ffa18c}#log{min-height:29px;color:#ffcf87;font-weight:600}footer{margin-top:24px;border-top:1px solid #444466;padding:18px 0;font-size:14px}footer p{margin:10px 0}.chip{padding:7px 11px;font-size:14px}.row{flex-wrap:wrap;justify-content:flex-start}.line{flex-wrap:wrap}.accent{color:#82eed7}.stats button{font-size:14px}details{margin-top:14px;color:#d2d3e9}summary{cursor:pointer}#storage{color:#ffcf87}
+@media(max-width:690px){main{padding:15px}.stats{flex-wrap:wrap;gap:8px;font-size:14px}.cards{grid-template-columns:1fr;gap:10px}.cards button{text-align:left;padding:10px}.cards .pic{width:90px;float:left;margin-right:18px}.cards h2,.unit h2{font-size:19px;margin:3px 0}.arena{grid-template-columns:1fr 1fr;gap:8px}.unit{padding:10px}.actions{grid-row:2;grid-column:span 2}small,b{font-size:10px}strong{font-size:20px}.hero{height:108px}.stats button{padding:9px}.row{gap:6px}}
+</style>
+<main><header><strong>Pokerouge</strong><small>Practice mode</small></header>
+<div id="storage"></div><div id="game"></div><div id="log" role="status"></div><footer id="info"></footer><p style="font-size:12px;margin-top:25px">Pokémon sprites supplied by the project owner. Landscape icons by <a style="color:#79efcf" href="https://github.com/twitter/twemoji">Twemoji © Twitter and contributors</a> under <a style="color:#79efcf" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Icons arranged for this student project.</p></main>
+<script>
+const battle=(()=>{const module={};
+// @run
+return module.exports})();
+const engine=(()=>{const module={},require=()=>battle;
+// @engine
+return module.exports})();
+const {names,types,edges,paths,zoom}=battle;
+const art=@roster;
+const $=id=>document.getElementById(id),key='moonvale-practice-v2';
+let p=engine.fresh();p.name='Rowan';
+try{const stored=localStorage.getItem(key);if(stored)p=JSON.parse(stored)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch{$('storage').textContent='Storage unavailable. This run lasts until you close the page.'}}
+function play(move,pick){
+ const next=structuredClone(p);
+ try{
+ const now=Date.now();
+ let msg='';
+ if(move==='steps'){engine.play(next,{kind:'refresh'},now);next.steps=Math.min(30000,next.steps+100);msg='100 simulated steps added.'}
+ else msg=engine.play(next,{kind:move==='claim'?'claim':'battle',day:p.day,index:p.wins,seq:p.seq||0,move,pick},now);
+ p=next;save();draw();$('log').textContent=msg;
+ }catch(e){$('log').textContent=e.message;draw()}
+}
+function btn(text,move,pick,style='',disabled=false){return '<button class="'+style+'" data-move="'+move+'" data-pick="'+pick+'" '+(disabled?'disabled':'')+'>'+text+'</button>'}
+function pic(n){return '<div class="pic"><img alt="'+names[n]+'" style="transform:scale('+zoom[n]+')" src="'+art[n]+'"></div>'}
+function unit(n,hp,cap){return '<div class="unit">'+pic(n)+'<h2>'+names[n]+'</h2><b>'+types[n]+'</b><div class="meter"><i style="width:'+100*hp/cap+'%"></i></div>'+hp+' / '+cap+' HP</div>'}
+function draw(){
+ engine.play(p,{kind:'refresh'},Date.now());const r=p.run;
+ let html='<div class="stats"><span>Rowan · Lv '+p.level+' · '+p.xp+' XP</span><span>'+p.steps+' steps</span>'+btn('+100 steps','steps',0,'primary',p.steps>=30000)+btn(p.claimed?'Quest claimed':'Claim 75 XP','claim',0,'',p.claimed||p.steps<p.goal)+'</div>';
+ if(!r||r.over||p.wins>=10){
+ html+='<div class="hero"></div><br><small>Moonvale / '+(p.crowns||0)+' crowns</small><h1>'+(p.wins>=10?'Daily trail complete':!r?'Choose your companion':r.over==='victory'?'Eternatus defeated!':'Your party needs rest')+'</h1>';
+ if(p.wins<10)html+='<p>Clear five waves to earn a crown. Each 100 steps unlocks a wave. First rival: '+names[paths[(p.attempt||0)%2][0]]+'.</p><div class="cards">'+[0,1,2].map(n=>btn(pic(n)+'<b>'+types[n]+'</b><h2>'+names[n]+'</h2><p>First strike · '+(edges[n].includes(paths[(p.attempt||0)%2][0])?8:5)+' damage</p>','start',n)).join('')+'</div>';
+ else html+='<p>The trail reopens at midnight UTC.</p>';
+ }else if(r.camp){
+ html+='<small>Wave '+r.wave+' cleared</small><h1>Choose a camp reward</h1><p>Next rival: '+names[paths[r.seed][r.wave]]+'. Your party has '+r.hp+' of 28 HP.</p><div class="cards">'+
+ btn(pic(r.enemy)+'<h2>Recruit '+names[r.enemy]+'</h2><p>Take the lead, add 1 attack and heal up to 5 HP.</p>','recruit',0,'',r.team.length===3||r.team.includes(r.enemy))+
+ btn('<h2>Sharpen</h2><p>Gain 2 attack for this run.</p>','boost')+btn('<h2>Rest</h2><p>Recover up to 10 HP.</p>','heal',0,'',r.hp===28)+'</div>';
+ }else{
+ const hit=5+r.boost+(edges[r.lead].includes(r.enemy)?3:0),missing=(p.wins+1)*100-p.steps;
+ html+='<small>Wave '+r.wave+' / 5</small><h1>'+['Wild encounter','Wild encounter','Rare encounter','Mini-boss','Final boss'][r.wave-1]+'</h1><div class="arena">'+unit(r.lead,r.hp,28)+'<div class="actions">'+(missing>0?'<p>Add '+missing+' steps to unlock this wave.</p>':btn('Strike · '+hit+' damage','strike',0,'primary')+btn(r.charge===2?'Pulse · '+(hit+7)+' damage':'Pulse · '+r.charge+'/2 strikes','pulse',0,'',r.charge<2))+'<p>Counterattack if the rival survives: '+[3,4,5,6,8][r.wave-1]+' HP.</p></div>'+unit(r.enemy,r.left,[8,13,17,22,35][r.wave-1])+'</div><div class="row"><b>Party</b>'+r.team.map(n=>btn(names[n]+(edges[n].includes(r.enemy)?" +3":""),'switch',n,'chip',n===r.lead)).join('')+'</div><br>';
+ }
+ $('game').innerHTML=html;
+ const f=$('info');f.innerHTML='<div class="line"><span>Daily goal: '+p.steps+' / '+p.goal+' steps</span><span>'+p.wins+' / 10 wins today</span></div><p>'+p.reason+'</p><div id="bag"></div><details><summary>How to play</summary><p>Specific matchups give a game bonus. A strong matchup adds 3 damage. Charge a pulse with two strikes, then spend it for 7 extra damage. Switch for free. Your companions share HP. Losing resets the team and boosts. Keep your XP and inventory.</p><p>This offline demo uses simulated steps. Your browser stores this save separately. The run and daily goal reset at midnight UTC. The Flutter app adds motion tracking and guilds.</p></details>';
+ $('bag').textContent='Inventory: '+(Object.entries(p.bag).map(([k,v])=>k+' × '+v).join(' · ')||'Clear a wave to find loot.');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)play(b.dataset.move,Number(b.dataset.pick))});draw();
+</script></html>
